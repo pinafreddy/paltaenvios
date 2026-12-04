@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Palta Envios</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: Montserrat, sans-serif;
+      background: #F1F5F2;
+      color: #102A1E;
+      overflow-x: hidden
+    }
+
+    header {
+      background: #143D29;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800
+    }
+
+    .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      max-width: 1000px;
+      margin: 14px auto;
+      padding: 0 12px 30px
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid #DCE8E0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .field {
+      margin-bottom: 14px
+    }
+
+    .field label {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #143D29
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #C8DDD0;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #102A1E;
+      font-family: inherit
+    }
+
+    .g2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .rb {
+      background: #F7FBF8;
+      border: 1.5px solid #DCE8E0;
+      padding: 10px;
+      border-radius: 11px;
+      min-width: 0
+    }
+
+    .rb label {
+      display: block;
+      font-size: clamp(11px, 3.1vw, 14px);
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #143D29;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px;
+      background: linear-gradient(135deg, #143D29, #2E8B57);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit
+    }
+
+    .pcol {
+      display: flex;
+      justify-content: center
+    }
+
+    .sc {
+      width: 100%;
+      display: flex;
+      justify-content: center
+    }
+
+    #story {
+      width: 360px;
+      height: 640px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F3FAF5 55%, #E4F2E9 100%);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 14px 0 18px;
+      border: 1px solid #CFE3D6;
+      transform-origin: top center
+    }
+
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 16px
+    }
+
+    .brand img {
+      max-height: 95px;
+      max-width: 220px;
+      object-fit: contain
+    }
+
+    .ba {
+      text-align: center
+    }
+
+    .ttag {
+      display: inline-block;
+      background: #143D29;
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 1.2px;
+      padding: 6px 22px;
+      border-radius: 30px;
+      border: 2px solid #D4AF37
+    }
+
+    .dtxt {
+      margin-top: 5px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #143D29
+    }
+
+    .rates {
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px
+    }
+
+    .row {
+      background: #fff;
+      border-radius: 15px;
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #D5E8DC;
+      box-shadow: 0 4px 10px #143d290f
+    }
+
+    .fl {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px #00000026;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0
+    }
+
+    .fcl {
+      background: linear-gradient(#fff 50%, #D52B1E 50%)
+    }
+
+    .fcl::before {
+      content: "★";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 50%;
+      background: #0039A6;
+      color: #fff;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .fve {
+      background: linear-gradient(#FFCC00 33.3%, #00247D 33.3% 66.6%, #CF142B 66.6%)
+    }
+
+    .fve::after {
+      content: "•••••";
+      position: absolute;
+      inset: 0;
+      color: #fff;
+      font-size: 7px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .fco {
+      background: linear-gradient(#FCD116 50%, #003893 50% 75%, #CE1126 75%)
+    }
+
+    .fpe {
+      background: linear-gradient(90deg, #D91023 33.3%, #fff 33.3% 66.6%, #D91023 66.6%)
+    }
+
+    .far {
+      background: linear-gradient(#74ACDF 33.3%, #fff 33.3% 66.6%, #74ACDF 66.6%)
+    }
+
+    .far::after {
+      content: "☀";
+      position: absolute;
+      inset: 0;
+      color: #F6B40E;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .vb {
+      flex: 1;
+      text-align: center;
+      padding: 0 6px
+    }
+
+    .val {
+      font-weight: 900;
+      font-size: 25px;
+      color: #143D29;
+      line-height: 1.05
+    }
+
+    .bar {
+      height: 4px;
+      width: 85%;
+      margin: 4px auto 3px;
+      background: linear-gradient(90deg, #2E8B57, #D4AF37);
+      border-radius: 4px
+    }
+
+    .sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #557062;
+      text-transform: uppercase
+    }
+
+    @media(max-width:800px) {
+      .wrap {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header><span>Palta Envios</span><small style="color:#F3E5AB">9:16</small></header>
+  <main class="wrap">
+    <section class="panel">
+      <div class="field"><label for="inD">Fecha</label><input type="date" id="inD"></div>
+      <div class="g2">
+        <div class="rb"><label for="rV">🇨🇱 CLP → 🇻🇪 Ven (Bs)</label><input id="rV" value="0,93"></div>
+        <div class="rb"><label for="rC">🇨🇱 CLP → 🇨🇴 Col (COP)</label><input id="rC" value="4,35"></div>
+        <div class="rb"><label for="rP">🇨🇱 CLP → 🇵🇪 Per (PEN)</label><input id="rP" value="0,0038"></div>
+        <div class="rb"><label for="rA">🇨🇱 CLP → 🇦🇷 Arg (ARS)</label><input id="rA" value="1,25"></div>
+      </div><button class="btn" id="btn">⬇️ Descargar Imagen HD</button></section>
+    <section class="pcol">
+      <div class="sc" id="sc">
+        <div id="story">
+          <div class="brand"><img id="miLogo" src="logo.png" alt="Palta Envios"></div>
+          <div class="ba">
+            <div class="ttag">TASA DEL DÍA</div>
+            <div class="dtxt" id="pD"></div>
+          </div>
+          <div class="rates">
+            <div class="row">
+              <div class="fl fcl"></div>
+              <div class="vb">
+                <div class="val" id="pV">0,93</div>
+                <div class="bar"></div>
+                <div class="sub">Chile (CLP) → Venezuela (Bs)</div>
+              </div>
+              <div class="fl fve"></div>
+            </div>
+            <div class="row">
+              <div class="fl fcl"></div>
+              <div class="vb">
+                <div class="val" id="pC">4,35</div>
+                <div class="bar"></div>
+                <div class="sub">Chile (CLP) → Colombia (COP)</div>
+              </div>
+              <div class="fl fco"></div>
+            </div>
+            <div class="row">
+              <div class="fl fcl"></div>
+              <div class="vb">
+                <div class="val" id="pP">0,0038</div>
+                <div class="bar"></div>
+                <div class="sub">Chile (CLP) → Perú (PEN)</div>
+              </div>
+              <div class="fl fpe"></div>
+            </div>
+            <div class="row">
+              <div class="fl fcl"></div>
+              <div class="vb">
+                <div class="val" id="pA">1,25</div>
+                <div class="bar"></div>
+                <div class="sub">Chile (CLP) → Argentina (ARS)</div>
+              </div>
+              <div class="fl far"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const q = i => document.getElementById(i),
+      dIn = q('inD'),
+      pD = q('pD'),
+      h = new Date(),
+      y = h.getFullYear(),
+      m = String(h.getMonth() + 1).padStart(2, '0'),
+      d = String(h.getDate()).padStart(2, '0');
+    dIn.value = `${y}-${m}-${d}`;
+    pD.textContent = `📅 ${d}/${m}/${y}`;
+    dIn.onchange = e => {
+      if (e.target.value) {
+        const [yy, mm, dd] = e.target.value.split('-');
+        pD.textContent = `📅 ${dd}/${mm}/${yy}`
+      }
+    };
+    [
+      ['rV', 'pV'],
+      ['rC', 'pC'],
+      ['rP', 'pP'],
+      ['rA', 'pA']
+    ].forEach(([a, b]) => q(a).oninput = e => q(b).textContent = e.target.value.trim() || '-');
+    const fit = () => {
+      const w = q('sc').clientWidth,
+        st = q('story');
+      if (w < 360) {
+        const r = w / 360;
+        st.style.transform = `scale(${r})`;
+        q('sc').style.height = `${640*r}px`
+      } else {
+        st.style.transform = 'none';
+        q('sc').style.height = '640px'
+      }
+    };
+    window.onresize = fit;
+    fit();
+
+    function drawFlag(x, cx, cy, r, t) {
+      x.save();
+      x.beginPath();
+      x.arc(cx, cy, r, 0, Math.PI * 2);
+      x.clip();
+      if (t === 'cl') {
+        x.fillStyle = '#fff';
+        x.fillRect(cx - r, cy - r, r * 2, r);
+        x.fillStyle = '#D52B1E';
+        x.fillRect(cx - r, cy, r * 2, r);
+        x.fillStyle = '#0039A6';
+        x.fillRect(cx - r, cy - r, r, r);
+        x.fillStyle = '#fff';
+        x.font = 'bold 34px sans-serif';
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        x.fillText('★', cx - r / 2, cy - r / 2)
+      } else if (t === 've') {
+        x.fillStyle = '#FFCC00';
+        x.fillRect(cx - r, cy - r, r * 2, r * 0.67);
+        x.fillStyle = '#00247D';
+        x.fillRect(cx - r, cy - r * 0.33, r * 2, r * 0.67);
+        x.fillStyle = '#CF142B';
+        x.fillRect(cx - r, cy + r * 0.34, r * 2, r * 0.67);
+        x.fillStyle = '#fff';
+        x.font = 'bold 18px sans-serif';
+        x.textAlign = 'center';
+        x.fillText('•••••', cx, cy + 6)
+      } else if (t === 'co') {
+        x.fillStyle = '#FCD116';
+        x.fillRect(cx - r, cy - r, r * 2, r);
+        x.fillStyle = '#003893';
+        x.fillRect(cx - r, cy, r * 2, r * 0.5);
+        x.fillStyle = '#CE1126';
+        x.fillRect(cx - r, cy + r * 0.5, r * 2, r * 0.5)
+      } else if (t === 'pe') {
+        x.fillStyle = '#D91023';
+        x.fillRect(cx - r, cy - r, r * 0.67, r * 2);
+        x.fillStyle = '#fff';
+        x.fillRect(cx - r * 0.33, cy - r, r * 0.67, r * 2);
+        x.fillStyle = '#D91023';
+        x.fillRect(cx + r * 0.34, cy - r, r * 0.67, r * 2)
+      } else if (t === 'ar') {
+        x.fillStyle = '#74ACDF';
+        x.fillRect(cx - r, cy - r, r * 2, r * 0.67);
+        x.fillStyle = '#fff';
+        x.fillRect(cx - r, cy - r * 0.33, r * 2, r * 0.67);
+        x.fillStyle = '#74ACDF';
+        x.fillRect(cx - r, cy + r * 0.34, r * 2, r * 0.67);
+        x.fillStyle = '#F6B40E';
+        x.beginPath();
+        x.arc(cx, cy, 14, 0, Math.PI * 2);
+        x.fill()
+      }
+      x.restore();
+      x.lineWidth = 6;
+      x.strokeStyle = '#fff';
+      x.beginPath();
+      x.arc(cx, cy, r, 0, Math.PI * 2);
+      x.stroke()
+    }
+    q('btn').onclick = () => {
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1920;
+      const x = c.getContext('2d'),
+        g = x.createLinearGradient(0, 0, 0, 1920);
+      g.addColorStop(0, '#FFFFFF');
+      g.addColorStop(0.55, '#F3FAF5');
+      g.addColorStop(1, '#E4F2E9');
+      x.fillStyle = g;
+      x.fillRect(0, 0, 1080, 1920);
+      const img = q('miLogo');
+      if (img.complete && img.naturalWidth > 0) {
+        const maxH = 260,
+          maxW = 600,
+          ratio = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight),
+          w = img.naturalWidth * ratio,
+          hh = img.naturalHeight * ratio;
+        x.drawImage(img, (1080 - w) / 2, 110 + (maxH - hh) / 2, w, hh)
+      }
+      x.textAlign = 'center';
+      x.fillStyle = '#143D29';
+      x.strokeStyle = '#D4AF37';
+      x.lineWidth = 6;
+      x.beginPath();
+      x.roundRect(300, 420, 480, 96, 48);
+      x.fill();
+      x.stroke();
+      x.fillStyle = '#fff';
+      x.font = '900 44px Montserrat,sans-serif';
+      x.fillText('TASA DEL DÍA', 540, 484);
+      x.fillStyle = '#143D29';
+      x.font = '800 40px Montserrat,sans-serif';
+      x.fillText(pD.textContent, 540, 575);
+      const items = [{
+        v: q('pV').textContent,
+        s: 'CHILE (CLP) → VENEZUELA (BS)',
+        f: 've'
+      }, {
+        v: q('pC').textContent,
+        s: 'CHILE (CLP) → COLOMBIA (COP)',
+        f: 'co'
+      }, {
+        v: q('pP').textContent,
+        s: 'CHILE (CLP) → PERÚ (PEN)',
+        f: 'pe'
+      }, {
+        v: q('pA').textContent,
+        s: 'CHILE (CLP) → ARGENTINA (ARS)',
+        f: 'ar'
+      }];
+      items.forEach((it, i) => {
+        const y0 = 655 + i * 290;
+        x.fillStyle = '#fff';
+        x.strokeStyle = '#D5E8DC';
+        x.lineWidth = 4;
+        x.beginPath();
+        x.roundRect(75, y0, 930, 245, 44);
+        x.fill();
+        x.stroke();
+        drawFlag(x, 185, y0 + 122, 62, 'cl');
+        drawFlag(x, 895, y0 + 122, 62, it.f);
+        x.fillStyle = '#143D29';
+        x.font = '900 80px Montserrat,sans-serif';
+        x.fillText(it.v, 540, y0 + 114);
+        const bg = x.createLinearGradient(300, 0, 780, 0);
+        bg.addColorStop(0, '#2E8B57');
+        bg.addColorStop(1, '#D4AF37');
+        x.fillStyle = bg;
+        x.beginPath();
+        x.roundRect(300, y0 + 136, 480, 12, 6);
+        x.fill();
+        x.fillStyle = '#557062';
+        x.font = '700 28px Montserrat,sans-serif';
+        x.fillText(it.s, 540, y0 + 198)
+      });
+      const a = document.createElement('a');
+      a.download = `PaltaEnvios-${pD.textContent.replace(/[^0-9]/g,'-')}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click()
+    };
+  </script>
+</body>
+
+</html>
